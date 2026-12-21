@@ -118,7 +118,8 @@ let pokemonRepository = (function() {
         titleElement.innerText = pokemon.name;
 
         let contentElement = document.querySelector(".modal-detailsPokemonContent");
-        contentElement.innerText = "Height: " + pokemon.height + "\n Weight: " + pokemon.weight + "\n Attack: " + pokemon.attack + "\n Defense: " + pokemon.defense + "\n Types: " + pokemon.types;
+        // The API gives height in decimetres and weight in hectograms //
+        contentElement.innerText = "Height: " + pokemon.height / 10 + " m\n Weight: " + pokemon.weight / 10 + " kg\n Attack: " + pokemon.attack + "\n Defense: " + pokemon.defense + "\n Types: " + pokemon.types;
 
         let imageElement = document.querySelector(".modal-imgPokemon");
         imageElement.setAttribute("src", pokemon.imageUrl);
@@ -167,4 +168,4 @@ pokemonRepository.loadList().then(function() {
     pokemonRepository.getAll().forEach(function(pokemon) {
         pokemonRepository.addListItem(pokemon);
     });
-});
+});
